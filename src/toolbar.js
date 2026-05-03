@@ -1,17 +1,18 @@
-// toolbar.js
-
 import { DraggableNode } from './draggableNode';
+import { PIPELINE_NODE_REGISTRY } from './nodes/registry';
 
 export const PipelineToolbar = () => {
-
-    return (
-        <div style={{ padding: '10px' }}>
-            <div style={{ marginTop: '20px', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                <DraggableNode type='customInput' label='Input' />
-                <DraggableNode type='llm' label='LLM' />
-                <DraggableNode type='customOutput' label='Output' />
-                <DraggableNode type='text' label='Text' />
-            </div>
-        </div>
-    );
+  return (
+    <section className="toolbar">
+      <div className="toolbar__top">
+        <h1>Pipeline Builder</h1>
+        <p>Drag nodes into the canvas to build a workflow.</p>
+      </div>
+      <div className="toolbar__nodes">
+        {PIPELINE_NODE_REGISTRY.map(({ type, label }) => (
+          <DraggableNode key={type} type={type} label={label} />
+        ))}
+      </div>
+    </section>
+  );
 };

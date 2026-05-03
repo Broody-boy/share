@@ -1,13 +1,221 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-alt: #f8fbff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #dbe4ef;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at 10% 0%, #eef4ff 0%, var(--bg) 48%);
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.toolbar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.toolbar__top h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.toolbar__top p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.toolbar__nodes {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toolbar-node {
+  min-width: 110px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d6e2ff;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+  cursor: grab;
+  user-select: none;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.08);
+}
+
+.toolbar-node span {
+  display: block;
+  font-weight: 600;
+}
+
+.toolbar-node small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.pipeline-ui {
+  height: 68vh;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.submit-row {
+  display: flex;
+  justify-content: center;
+}
+
+.submit-button {
+  border: none;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  padding: 10px 22px;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.2);
+}
+
+.submit-button:hover {
+  background: var(--primary-hover);
+}
+
+.flow-node {
+  min-width: 220px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.flow-node__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e8eef7;
+  background: var(--surface-alt);
+}
+
+.flow-node__title {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.flow-node__badge {
+  font-size: 0.68rem;
+  color: #1d4ed8;
+  background: #dbeafe;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.flow-node__body {
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.flow-node__field {
+  display: grid;
+  gap: 4px;
+}
+
+.flow-node__field-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.flow-node__field-control input,
+.flow-node__field-control select {
+  width: 100%;
+  border: 1px solid #cfd8e6;
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: #fff;
+  color: var(--text);
+}
+
+.flow-node__field-control input:focus,
+.flow-node__field-control select:focus {
+  outline: none;
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.22);
+}
+
+.flow-node__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.flow-node__handle {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  background: #2563eb;
+}
+
+.flow-node--input .flow-node__header {
+  background: #eff6ff;
+}
+
+.flow-node--output .flow-node__header {
+  background: #f0fdf4;
+}
+
+.flow-node--llm .flow-node__header {
+  background: #f5f3ff;
+}
+
+.flow-node--text .flow-node__header {
+  background: #fff7ed;
+}
+
+.flow-node--delay .flow-node__header {
+  background: #f8fafc;
+}
+
+.flow-node--filter .flow-node__header {
+  background: #ecfeff;
+}
+
+.flow-node--merge .flow-node__header {
+  background: #fef2f2;
+}
+
+.flow-node--router .flow-node__header {
+  background: #eef2ff;
+}
+
+.flow-node--transform .flow-node__header {
+  background: #fdf4ff;
 }

@@ -4,11 +4,11 @@ import { SubmitButton } from './submit';
 
 function App() {
   return (
-    <div>
+    <main className="app-shell">
       <PipelineToolbar />
       <PipelineUI />
       <SubmitButton />
-    </div>
+    </main>
   );
 }
 
