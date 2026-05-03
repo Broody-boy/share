@@ -51,4 +51,18 @@ export const useStore = create((set, get) => ({
         }),
       });
     },
+    addEdge: (connection) => {
+      const edge = {
+        ...connection,
+        id: `${connection.source}-${connection.sourceHandle}_${connection.target}-${connection.targetHandle}`,
+        type: 'smoothstep',
+        animated: true,
+        markerEnd: {type: MarkerType.Arrow, height: '20px', width: '20px'}
+      };
+      set((state) => {
+        const exists = state.edges.some(e => e.id === edge.id);
+        if (exists) return state;
+        return { edges: [...state.edges, edge] };
+      });
+    },
   }));

@@ -221,3 +221,79 @@ body {
 .flow-node--transform .flow-node__header {
   background: #fdf4ff;
 }
+
+.text-editor {
+  width: 100%;
+  border: 1px solid #cfd8e6;
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: #fff;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.4;
+  outline: none;
+  cursor: text;
+}
+
+.text-editor:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.22);
+}
+
+.text-editor:empty::before {
+  content: 'Type {{ to insert input...';
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.text-chip {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+  border-radius: 6px;
+  padding: 1px 8px;
+  margin: 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: baseline;
+  user-select: none;
+  cursor: default;
+}
+
+.text-node-dropdown {
+  position: absolute;
+  z-index: 1000;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+  max-height: 200px;
+  overflow-y: auto;
+  min-width: 140px;
+}
+
+.text-node-dropdown-item {
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.text-node-dropdown-item:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.text-node-dropdown-item:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+.text-node-dropdown-item.highlighted {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.text-node-dropdown-item:hover {
+  background: #f1f5f9;
+}
