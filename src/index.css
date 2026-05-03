@@ -155,7 +155,8 @@ body {
 }
 
 .flow-node__field-control input,
-.flow-node__field-control select {
+.flow-node__field-control select,
+.flow-node__field-control textarea {
   width: 100%;
   border: 1px solid #cfd8e6;
   border-radius: 8px;
@@ -165,7 +166,8 @@ body {
 }
 
 .flow-node__field-control input:focus,
-.flow-node__field-control select:focus {
+.flow-node__field-control select:focus,
+.flow-node__field-control textarea:focus {
   outline: none;
   border-color: #93c5fd;
   box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.22);

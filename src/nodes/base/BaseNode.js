@@ -10,9 +10,10 @@ export function BaseNode({
   accent = 'neutral',
   handles = [],
   children,
+  style = {},
 }) {
   return (
-    <div className={`flow-node flow-node--${accent}`}>
+    <div className={`flow-node flow-node--${accent}`} style={style}>
       <div className="flow-node__header">
         <span className="flow-node__title">{title}</span>
         {badge ? <span className="flow-node__badge">{badge}</span> : null}
